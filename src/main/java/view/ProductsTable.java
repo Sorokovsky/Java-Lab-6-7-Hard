@@ -150,65 +150,7 @@ public class ProductsTable extends JFrame {
         buttonPanel.add(deleteButton);
         buttonPanel.add(refreshButton);
 
-        // Додаткова кнопка для розширеного пошуку (опціонально)
-        JButton advancedSearchButton = new JButton("🔎 Розширений пошук");
-        advancedSearchButton.addActionListener(_ -> showAdvancedSearchDialog());
-        buttonPanel.add(advancedSearchButton);
-
         add(buttonPanel, BorderLayout.SOUTH);
-    }
-
-    private void showAdvancedSearchDialog() {
-        JDialog searchDialog = new JDialog(this, "Розширений пошук", true);
-        searchDialog.setSize(400, 300);
-        searchDialog.setLocationRelativeTo(this);
-        searchDialog.setLayout(new BorderLayout());
-
-        JPanel panel = new JPanel(new GridBagLayout());
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.insets = new Insets(5, 10, 5, 10);
-
-        gbc.gridx = 0; gbc.gridy = 0;
-        panel.add(new JLabel("Назва товару:"), gbc);
-        gbc.gridx = 1;
-        JTextField titleField = new JTextField(15);
-        panel.add(titleField, gbc);
-
-        gbc.gridx = 0; gbc.gridy = 1;
-        panel.add(new JLabel("Артикул:"), gbc);
-        gbc.gridx = 1;
-        JTextField skuField = new JTextField(15);
-        panel.add(skuField, gbc);
-
-        gbc.gridx = 0; gbc.gridy = 2;
-        panel.add(new JLabel("Опис:"), gbc);
-        gbc.gridx = 1;
-        JTextField descField = new JTextField(15);
-        panel.add(descField, gbc);
-
-        JPanel buttonPanel = new JPanel(new FlowLayout());
-        JButton searchBtn = new JButton("Шукати");
-        JButton cancelBtn = new JButton("Скасувати");
-
-        searchBtn.addActionListener(e -> {
-            String searchTerm = String.format("%s %s %s",
-                    titleField.getText().trim(),
-                    skuField.getText().trim(),
-                    descField.getText().trim()).trim();
-            searchField.setText(searchTerm);
-            performSearch();
-            searchDialog.dispose();
-        });
-
-        cancelBtn.addActionListener(e -> searchDialog.dispose());
-
-        buttonPanel.add(searchBtn);
-        buttonPanel.add(cancelBtn);
-
-        searchDialog.add(panel, BorderLayout.CENTER);
-        searchDialog.add(buttonPanel, BorderLayout.SOUTH);
-        searchDialog.setVisible(true);
     }
 
     private void addProduct() {

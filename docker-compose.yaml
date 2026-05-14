@@ -1,0 +1,28 @@
+version: "3.9"
+services:
+  database:
+    image: mysql:latest
+    container_name: lab.database
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: andrey
+      MYSQL_DATABASE: andrey
+      MYSQL_USER: andrey
+      MYSQL_PASSWORD: andrey
+    ports:
+      - "3310:3306"
+    volumes:
+      - ./.srv/database:/var/lib/mysql
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: lab.phpmyadmin
+    environment:
+      MYSQL_USERNAME: andrey
+      MYSQL_ROOT_PASSWORD: andrey
+      PMA_HOST: database
+    ports:
+      - "8181:80"
+    depends_on:
+      - database
+    links:
+      - database

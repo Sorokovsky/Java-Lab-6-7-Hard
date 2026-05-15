@@ -129,8 +129,8 @@ public class ProductsService {
         var sql = "CREATE DATABASE IF NOT EXISTS `products`";
         try(Statement statement = connection.createStatement()) {
             statement.execute(sql);
-        } catch (SQLException exception) {
-            exception.printStackTrace();
+        } catch (SQLException _) {
+
         }
     }
 
